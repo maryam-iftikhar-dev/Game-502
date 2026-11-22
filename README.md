@@ -1,4 +1,4 @@
-# Last Below 502 — React Native / Expo
+# 502 — React Native / Expo
 
 A single-player mobile card game: **You vs a randomly-playing bot**. The interface uses a custom burgundy table, blue card-edge glow, a compact score display, and a playable hand.
 
