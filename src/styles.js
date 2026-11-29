@@ -45,6 +45,12 @@ export const styles = StyleSheet.create({
   startButtonArrow: { color: '#09283C', fontSize: 27, position: 'absolute', right: 23, top: 8 },
   startButtonDisabled: { opacity: 0.4 },
   welcomeFootnote: { color: '#A77E91', fontSize: 9, fontWeight: '800', letterSpacing: 1.6, marginTop: 22 },
+  leaderboardButton: { alignSelf: 'center', marginTop: 12, paddingVertical: 10, paddingHorizontal: 18 },
+  leaderboardDescription: { color: COLORS.muted, marginHorizontal: 18, marginBottom: 14 },
+  leaderboardList: { paddingHorizontal: 18, paddingBottom: 24 },
+  leaderboardRow: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: COLORS.panel, borderColor: COLORS.border, borderWidth: 1, borderRadius: 12, padding: 12, marginBottom: 8 },
+  leaderboardRank: { color: COLORS.muted, minWidth: 24, fontVariant: ['tabular-nums'] },
+  leaderboardName: { color: COLORS.text, fontSize: 15, fontWeight: '700', flex: 1 },
 
   nameScreen: { flex: 1, paddingHorizontal: 27, paddingTop: 18, justifyContent: 'center', backgroundColor: COLORS.background },
   backButton: { position: 'absolute', top: 18, left: 24, padding: 8, zIndex: 2 },

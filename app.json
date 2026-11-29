@@ -14,9 +14,6 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.example.lastbelow502"
-    },
-    "plugins": [
-      "expo-status-bar"
-    ]
+    }
   }
 }

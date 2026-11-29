@@ -1,0 +1,22 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /scores/{matchId} {
+      allow list: if request.auth != null && request.query.limit <= 26;
+
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['playerName', 'score', 'playerId'])
+        && request.resource.data.playerId == request.auth.uid
+        && request.resource.data.playerName is string
+        && request.resource.data.playerName.size() > 0
+        && request.resource.data.playerName.size() <= 20
+        && request.resource.data.score is int
+        && request.resource.data.score >= 0;
+
+      allow update: if request.auth != null
+        && resource.data.playerId == request.auth.uid
+        && request.resource.data == resource.data;
+    }
+  }
+}

@@ -3,6 +3,8 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { SafeAreaView, View, Text, TextInput, ScrollView, Pressable, Modal, StatusBar, KeyboardAvoidingView, Platform } from 'react-native';
 import { StatusBar as ExpoStatusBar } from 'expo-status-bar';
 import Card from './src/components/Card';
+import Leaderboard from './src/components/Leaderboard';
+import ScoreSave from './src/components/ScoreSave';
 import { styles, COLORS } from './src/styles';
 import { createGame, legalCards, playCard, drawForPlayer, runBotTurn, skipTurn } from './src/game/gameLogic';
 
@@ -12,6 +14,7 @@ export default function App() {
   const [game, setGame] = useState(() => createGame('Player'));
   const [pendingJack, setPendingJack] = useState(null);
   const [showRules, setShowRules] = useState(false);
+  const [showLeaderboard, setShowLeaderboard] = useState(false);
 
   const player = game.players[0];
   const bot = game.players[1];
@@ -20,7 +23,7 @@ export default function App() {
   const isBotTurn = game.status === 'playing' && game.currentPlayer === 1;
 
   const playable = useMemo(() => isPlayerTurn ? legalCards(game, 0) : [], [game, isPlayerTurn]);
-  const canDraw = isPlayerTurn && playable.length === 0 && !game.pendingSkip;
+  const canDraw = isPlayerTurn && !game.pendingSkip;
 
   useEffect(() => {
     if (!isBotTurn) return;
@@ -115,8 +118,12 @@ export default function App() {
             <Text style={styles.startButtonArrow}>›</Text>
           </Pressable>
 
+          <Pressable accessibilityRole="button" style={styles.leaderboardButton} onPress={() => setShowLeaderboard(true)}>
+            <Text style={styles.rulesButtonText}>LEADERBOARD</Text>
+          </Pressable>
           <Text style={styles.welcomeFootnote}>SINGLE PLAYER • YOU VS BOT</Text>
         </View>
+        {showLeaderboard && <Leaderboard onClose={() => setShowLeaderboard(false)} />}
       </SafeAreaView>
     );
   }
@@ -158,7 +165,7 @@ export default function App() {
             <Text style={styles.startButtonText}>LET'S PLAY</Text>
             <Text style={styles.startButtonArrow}>›</Text>
           </Pressable>
-          <Text style={styles.nameHint}>Your name will appear on the scoreboard and winner announcement.</Text>
+          <Text style={styles.nameHint}>Your name and final score appear on the leaderboard when cloud saving is available.</Text>
         </KeyboardAvoidingView>
       </SafeAreaView>
     );
@@ -260,10 +267,16 @@ export default function App() {
             <Text style={styles.summaryExplanation}>
               {game.lastRoundReason === 'sevenHearts' ? 'The 7 of Hearts ended the round. Both players scored their remaining cards.' : 'The round winner emptied their hand and received zero points.'}
             </Text>
+            {game.status === 'finished' && <ScoreSave playerName={player.name} score={player.score} />}
             {game.status === 'finished' ? (
-              <Pressable style={styles.primaryButton} onPress={restartGame}>
-                <Text style={styles.primaryButtonText}>PLAY AGAIN</Text>
-              </Pressable>
+              <>
+                <Pressable style={styles.primaryButton} onPress={restartGame}>
+                  <Text style={styles.primaryButtonText}>PLAY AGAIN</Text>
+                </Pressable>
+                <Pressable accessibilityRole="button" style={styles.leaderboardButton} onPress={() => setShowLeaderboard(true)}>
+                  <Text style={styles.rulesButtonText}>LEADERBOARD</Text>
+                </Pressable>
+              </>
             ) : (
               <Pressable style={styles.primaryButton} onPress={startNextRound}>
                 <Text style={styles.primaryButtonText}>NEXT ROUND</Text>
@@ -296,6 +309,8 @@ export default function App() {
           </Pressable>
         </View>
       </ScrollView>
+
+      {showLeaderboard && <Leaderboard onClose={() => setShowLeaderboard(false)} />}
 
       {/* JACK SELECTION */}
       <Modal visible={!!pendingJack} transparent animationType="fade" onRequestClose={() => setPendingJack(null)}>
@@ -332,7 +347,7 @@ export default function App() {
           <View style={styles.rulesPanel}>
             <Text style={styles.modalTitle}>HOW TO PLAY 502</Text>
             <ScrollView>
-              <Text style={styles.ruleText}>• Match the top discard by suit or value. If you cannot play, draw one card and end your turn.</Text>
+              <Text style={styles.ruleText}>• On a normal turn, match the top discard by suit or value, or draw one card and end your turn.</Text>
               <Text style={styles.ruleText}>• Empty your hand to win the round with 0 points.</Text>
               <Text style={styles.ruleText}>• 7♥ ends the round immediately. Everyone scores their remaining cards.</Text>
               <Text style={styles.ruleText}>• Jack: wild. Choose a suit or value for the next player to match.</Text>

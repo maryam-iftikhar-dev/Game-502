@@ -17,12 +17,23 @@ A single-player mobile card game: **You vs a randomly-playing bot**. The interfa
 
 The requested `package.json` is in the project root.
 
+## Save scores to Firebase
+
+1. In the [Firebase Console](https://console.firebase.google.com/), open or create a project and register a **Web** app in **Project settings**. Copy the `apiKey`, `authDomain`, `projectId`, and `appId` from the Firebase SDK configuration into the matching variables in a new `.env.local` file. Use [.env.example](.env.example) as the template.
+2. In **Authentication → Sign-in method**, enable **Anonymous** sign-in.
+3. Create the default **Cloud Firestore** database in production mode. In **Firestore Database → Rules**, publish the rules in [firestore.rules](firestore.rules). If the project already has Firestore rules, add the `scores` match block to those rules and keep any existing rules you need.
+4. Restart Expo with `npx expo start --clear`. Play until **GAME RESULT** and look for **Score saved**. Open **Firestore Database → Data → scores** to verify a document containing `playerName`, `score`, and the anonymous `playerId`.
+
+Each completed match saves the human player's cumulative score. If a save fails, use **Retry save** on the result screen. A retry uses the same document ID. Games can still be played with no Firebase configuration.
+
+Open **Leaderboard** from the welcome screen or the game result to see saved match scores, lowest first. Players can see the names and scores submitted by other players. If you published the rules before the leaderboard was added, publish the updated [firestore.rules](firestore.rules) to enable leaderboard queries.
+
 ## Included
 
 - One human player and one bot.
 - Random legal bot moves.
 - 52-card deck, 7 cards dealt to each player.
-- Match suit or rank; draw one and end turn if no legal play.
+- On a normal turn, match suit or rank, or draw one card and end your turn.
 - Jack wild with player-selected suit or rank.
 - 7♥ instant round end.
 - 2 draw stacking; A♠ draw-five stacking.
