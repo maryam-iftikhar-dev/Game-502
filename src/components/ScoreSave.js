@@ -10,6 +10,7 @@ const statusMessages = {
   failed: 'Could not save your score.',
 };
 
+// Saves a player's score and provides save status with retry support.
 export default function ScoreSave({ playerName, score }) {
   const scoreRef = useRef(null);
   const [attempt, setAttempt] = useState(0);
@@ -20,6 +21,7 @@ export default function ScoreSave({ playerName, score }) {
     if (!scoreSavingConfigured) return;
     let active = true;
 
+    // Attempts to save the player's score to Firebase.
     async function save() {
       try {
         scoreRef.current ??= createScoreRef();

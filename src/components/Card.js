@@ -2,6 +2,7 @@ import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { styles, COLORS } from '../styles';
 
+// Renders an interactive or large playing card.
 export default function Card({ card, onPress, disabled = false, selected = false, large = false }) {
   const red = card.suit === '♥' || card.suit === '♦';
   const content = (

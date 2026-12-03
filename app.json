@@ -5,15 +5,20 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
-    "splash": {
-      "backgroundColor": "#2B0717"
-    },
     "android": {
       "package": "com.example.lastbelow502"
     },
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.example.lastbelow502"
-    }
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#2B0717"
+        }
+      ]
+    ]
   }
 }

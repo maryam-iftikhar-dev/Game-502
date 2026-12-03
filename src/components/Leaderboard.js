@@ -3,6 +3,7 @@ import { FlatList, Modal, Pressable, SafeAreaView, Text, View } from 'react-nati
 import { getLeaderboardPage, scoreSavingConfigured } from '../firebase/scores';
 import { styles } from '../styles';
 
+// Displays paginated saved scores in a leaderboard modal.
 export default function Leaderboard({ onClose }) {
   const [request, setRequest] = useState({ after: null });
   const [scores, setScores] = useState([]);
@@ -14,6 +15,7 @@ export default function Leaderboard({ onClose }) {
     if (!scoreSavingConfigured) return;
     let active = true;
 
+    // Loads the requested leaderboard page.
     async function load() {
       try {
         const page = await getLeaderboardPage(request.after);
@@ -32,6 +34,7 @@ export default function Leaderboard({ onClose }) {
     return () => { active = false; };
   }, [request]);
 
+  // Requests a leaderboard page and updates loading state.
   function loadPage(after) {
     setStatus('loading');
     setRequest({ after });

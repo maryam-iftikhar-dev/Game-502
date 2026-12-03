@@ -8,6 +8,7 @@ import ScoreSave from './src/components/ScoreSave';
 import { styles, COLORS } from './src/styles';
 import { createGame, legalCards, playCard, drawForPlayer, runBotTurn, skipTurn } from './src/game/gameLogic';
 
+// Renders the complete app and manages the current screen and game state.
 export default function App() {
   const [screen, setScreen] = useState('welcome');
   const [playerName, setPlayerName] = useState('');
@@ -37,6 +38,7 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [game, isPlayerTurn]);
 
+  // Starts a new game with the player's entered name.
   function startGame() {
     const name = playerName.trim();
     if (!name) return;
@@ -46,6 +48,7 @@ export default function App() {
     setScreen('game');
   }
 
+  // Plays a selected card or opens the Jack choice modal.
   function handlePlay(card) {
     if (!isPlayerTurn) return;
     if (card.rank === 'J') {
@@ -55,6 +58,7 @@ export default function App() {
     setGame(current => playCard(current, 0, card.id));
   }
 
+  // Confirms the Jack demand and plays the selected Jack card.
   function confirmJack(choiceType, choiceValue) {
     if (!pendingJack) return;
     const cardId = pendingJack.id;
@@ -62,11 +66,13 @@ export default function App() {
     setPendingJack(null);
   }
 
+  // Draws the required cards for the player when drawing is allowed.
   function handleDraw() {
     if (!canDraw) return;
     setGame(current => drawForPlayer(current, 0));
   }
 
+  // Restarts the current game for the existing player.
   function restartGame() {
     setPendingJack(null);
     setShowRules(false);
@@ -74,6 +80,7 @@ export default function App() {
     setScreen('game');
   }
 
+  // Advances the game to the next round.
   function startNextRound() {
     setGame(current => current.nextRound());
   }
@@ -267,7 +274,12 @@ export default function App() {
             <Text style={styles.summaryExplanation}>
               {game.lastRoundReason === 'sevenHearts' ? 'The 7 of Hearts ended the round. Both players scored their remaining cards.' : 'The round winner emptied their hand and received zero points.'}
             </Text>
-            {game.status === 'finished' && <ScoreSave playerName={player.name} score={player.score} />}
+            {game.status === 'finished' && (
+              <ScoreSave
+                playerName={player.name}
+                score={player.score}
+              />
+            )}
             {game.status === 'finished' ? (
               <>
                 <Pressable style={styles.primaryButton} onPress={restartGame}>
@@ -290,9 +302,14 @@ export default function App() {
             <Text style={styles.handTitle}>{player.name.toUpperCase()}'S HAND</Text>
             <Text style={styles.handSubtitle}>{playable.length ? `${playable.length} playable card(s)` : 'No playable cards'}</Text>
           </View>
-          <Pressable onPress={handleDraw} disabled={!canDraw} style={[styles.drawButton, !canDraw && styles.disabledButton]}>
-            <Text style={styles.drawButtonText}>DRAW CARD</Text>
-          </Pressable>
+          <View style={styles.handActions}>
+            <Pressable onPress={restartGame} style={styles.restartButton}>
+              <Text style={styles.restartText}>RESTART</Text>
+            </Pressable>
+            <Pressable onPress={handleDraw} disabled={!canDraw} style={[styles.drawButton, !canDraw && styles.disabledButton]}>
+              <Text style={styles.drawButtonText}>DRAW CARD</Text>
+            </Pressable>
+          </View>
         </View>
 
         <View style={styles.handGrid}>
@@ -304,9 +321,6 @@ export default function App() {
 
         <View style={styles.footer}>
           <Text style={styles.footerText}>MATCH SUIT OR VALUE • STAY UNDER 502</Text>
-          <Pressable onPress={restartGame}>
-            <Text style={styles.restartText}>RESTART</Text>
-          </Pressable>
         </View>
       </ScrollView>
 

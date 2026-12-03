@@ -2,6 +2,7 @@
 const SUITS = ['♠', '♥', '♦', '♣'];
 const RANKS = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
 
+// Randomizes the cards in an array.
 function shuffle(items) {
   const result = [...items];
   for (let i = result.length - 1; i > 0; i--) {
@@ -11,10 +12,12 @@ function shuffle(items) {
   return result;
 }
 
+// Creates a shuffled deck containing all standard card ranks and suits.
 function makeDeck() {
   return shuffle(SUITS.flatMap(suit => RANKS.map(rank => ({ id: `${rank}${suit}`, rank, suit }))));
 }
 
+// Calculates the penalty points contributed by a card.
 export function cardPoints(card) {
   if ((card.rank === '7' && card.suit === '♥') || (card.rank === 'A' && card.suit === '♠')) return 100;
   if (['2', 'J', '8'].includes(card.rank)) return 30;
@@ -23,6 +26,7 @@ export function cardPoints(card) {
   return 5;
 }
 
+// Creates a deep copy of the game players, deck, discard pile, and match state.
 function cloneGame(game) {
   return {
     ...game,
@@ -34,11 +38,13 @@ function cloneGame(game) {
   };
 }
 
+// Checks whether a card matches the suit or rank required by a Jack.
 function matchesDemand(card, demand) {
   if (!demand) return true;
   return demand.type === 'suit' ? card.suit === demand.value : card.rank === demand.value;
 }
 
+// Returns all cards a player can legally play on the current turn.
 export function legalCards(game, playerIndex) {
   if (game.status !== 'playing' || game.currentPlayer !== playerIndex) return [];
   const top = game.discard[game.discard.length - 1];
@@ -54,6 +60,7 @@ export function legalCards(game, playerIndex) {
   });
 }
 
+// Gives cards to a player, recycling the discard pile when needed.
 function drawCards(game, playerIndex, amount) {
   const next = cloneGame(game);
   for (let i = 0; i < amount; i++) {
@@ -69,6 +76,7 @@ function drawCards(game, playerIndex, amount) {
   return next;
 }
 
+// Finishes a round and updates scores, elimination, and winner state.
 function finishRound(game, winnerIndex, reason) {
   const next = cloneGame(game);
   next.status = 'roundOver';
@@ -122,6 +130,7 @@ function finishRound(game, winnerIndex, reason) {
   return next;
 }
 
+// Applies the special effect of the card just played.
 function afterCardEffect(game, playerIndex, card, jackChoice) {
   const next = cloneGame(game);
   const other = 1 - playerIndex;
@@ -174,6 +183,7 @@ function afterCardEffect(game, playerIndex, card, jackChoice) {
   return next;
 }
 
+// Validates and plays a card for the selected player.
 export function playCard(game, playerIndex, cardId, jackChoice = null) {
   if (game.status !== 'playing' || game.currentPlayer !== playerIndex) return game;
 
@@ -194,6 +204,7 @@ export function playCard(game, playerIndex, cardId, jackChoice = null) {
   return afterCardEffect(next, playerIndex, card, jackChoice);
 }
 
+// Makes the selected player draw cards or accept a pending draw.
 export function drawForPlayer(game, playerIndex) {
   if (game.status !== 'playing' || game.currentPlayer !== playerIndex) return game;
 
@@ -210,6 +221,7 @@ export function drawForPlayer(game, playerIndex) {
   return next;
 }
 
+// Skips the selected player's turn when they cannot counter an 8.
 export function skipTurn(game, playerIndex) {
   if (game.status !== 'playing' || game.currentPlayer !== playerIndex || !game.pendingSkip) return game;
 
@@ -221,6 +233,7 @@ export function skipTurn(game, playerIndex) {
   return next;
 }
 
+// Chooses and executes the bot's next game move.
 export function runBotTurn(game) {
   if (game.status !== 'playing' || game.currentPlayer !== 1) return game;
 
@@ -245,6 +258,7 @@ export function runBotTurn(game) {
   return playCard(game, 1, chosen.id, choice);
 }
 
+// Creates an initialized two-player game.
 export function createGame(playerName = 'Player') {
   const deck = makeDeck();
   const playerHand = deck.splice(0, 7);
@@ -285,6 +299,7 @@ export function createGame(playerName = 'Player') {
   };
 }
 
+// Initializes and carries score state into the next round.
 function startNextRound(game) {
   if (game.status === 'finished') return game;
 
@@ -305,6 +320,7 @@ function startNextRound(game) {
   return fresh;
 }
 
+// Returns the game's current status or winner message.
 export function getWinnerText(game) {
   return game.message;
 }

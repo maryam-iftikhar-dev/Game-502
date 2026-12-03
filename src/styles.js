@@ -102,6 +102,8 @@ export const styles = StyleSheet.create({
   handHeader: { marginHorizontal: 17, marginTop: 17, marginBottom: 8, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   handTitle: { color: COLORS.text, fontSize: 14, fontWeight: '900', letterSpacing: 1.2 },
   handSubtitle: { color: COLORS.muted, fontSize: 10, marginTop: 3 },
+  handActions: { flexDirection: 'row', alignItems: 'center', gap: 7 },
+  restartButton: { paddingHorizontal: 10, paddingVertical: 10, borderRadius: 20, borderWidth: 1, borderColor: COLORS.blue },
   drawButton: { backgroundColor: COLORS.blue, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 20 },
   drawButtonText: { color: '#09283C', fontSize: 9, fontWeight: '900', letterSpacing: 0.8 },
   disabledButton: { opacity: 0.32 },

@@ -2,7 +2,7 @@ const { getDefaultConfig } = require('expo/metro-config');
 
 const config = getDefaultConfig(__dirname);
 
-// Expo SDK 52 needs this enabled to resolve Firebase Auth's React Native entry.
+// Enable package exports so Firebase Auth resolves its React Native entry.
 config.resolver.unstable_enablePackageExports = true;
 
 module.exports = config;
