@@ -2,6 +2,9 @@
 
 A single-player mobile card game: **You vs a randomly-playing bot**. The interface uses a custom burgundy table, blue card-edge glow, a compact score display, and a playable hand.
 
+## Team
+Maryam Iftikhar 23I 3046
+Ayesha Gohar 23I 3030
 ## Run it
 
 1. Install Node.js (LTS) and Expo Go on your phone.
